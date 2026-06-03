@@ -311,6 +311,31 @@ section{ scroll-margin-top:90px; }
 .filter-btn:hover{ border-color:var(--olive); }
 .filter-btn[aria-pressed="true"]{ background:var(--olive); color:#fff; border-color:var(--olive); }
 
+/* sous-onglets FEMME / HOMME : segmented control affirme, en haut du catalogue */
+.genre-tabs{
+  display:flex; justify-content:center;
+  margin-bottom:clamp(18px,3vw,28px);
+}
+.genre-seg{
+  display:inline-flex; gap:4px;
+  background:var(--bg-soft); border:1px solid var(--line);
+  border-radius:34px; padding:5px;
+  box-shadow:var(--shadow-soft);
+}
+.genre-tab{
+  background:transparent; border:none; color:var(--ink);
+  font-family:var(--serif); font-weight:600;
+  font-size:clamp(.95rem,2.4vw,1.15rem); letter-spacing:.08em;
+  padding:10px clamp(22px,5vw,40px); border-radius:30px;
+  transition:background .22s, color .22s;
+}
+.genre-tab:hover{ color:var(--olive); }
+.genre-tab[aria-pressed="true"]{
+  background:var(--petrol); color:#fff;
+  box-shadow:0 4px 14px rgba(30,58,63,.22);
+}
+.genre-tab[aria-pressed="true"]:hover{ color:#fff; }
+
 /* bouton "Filtres" (ouvre le panneau avance) : discret, coherent avec les chips */
 .filters-toggle{
   display:inline-flex; align-items:center; gap:.5em;
@@ -447,31 +472,6 @@ section{ scroll-margin-top:90px; }
 .nl-frond-r{ right:4px; }
 @media (max-width:640px){ .nl-frond{ display:none; } }
 
-/* ----------------- POSTCARDS / DESTINATION DRESSING ----------------- */
-.postcard{ background:var(--bg); padding:clamp(42px,7vw,84px) 0 clamp(46px,8vw,90px); text-align:center; border-top:1px solid var(--line); }
-.pc-eyebrow{ letter-spacing:.34em; text-transform:uppercase; font-size:.72rem; color:var(--camel); margin:0 0 .6em; }
-.pc-title{ font-family:var(--serif); font-weight:600; letter-spacing:.16em; font-size:clamp(2.3rem,7vw,4.2rem); color:var(--ink); margin:0 0 clamp(30px,5vw,52px); line-height:1; }
-.pc-rack{ position:relative; padding-top:14px; }
-.pc-bar{ position:absolute; top:14px; left:3%; right:3%; height:5px; border-radius:4px; background:linear-gradient(180deg,#bd9760,#8a6a3c); box-shadow:0 3px 5px rgba(70,45,15,.18); }
-.pc-bar::before, .pc-bar::after{ content:""; position:absolute; top:50%; width:11px; height:11px; border-radius:50%; background:#7e6035; transform:translateY(-50%); }
-.pc-bar::before{ left:-7px; } .pc-bar::after{ right:-7px; }
-.pc-items{ position:relative; display:flex; justify-content:center; align-items:flex-start; gap:clamp(6px,1.6vw,22px); }
-.pc-item{ margin:0; display:flex; flex-direction:column; align-items:center; flex:1 1 0; max-width:160px; min-width:0; }
-.pc-hanger{ width:clamp(28px,4vw,40px); height:auto; color:#7e6035; }
-.pc-media{ width:100%; aspect-ratio:3/5; border-radius:7px; overflow:hidden; margin-top:-3px; box-shadow:0 10px 24px rgba(70,45,15,.10); }
-.pc-media img{ width:100%; height:100%; object-fit:cover; display:block; }
-.pc-cap{ font-size:.64rem; letter-spacing:.14em; text-transform:uppercase; color:#7a6f5c; margin-top:10px; line-height:1.3; }
-.pc-foot{ display:flex; align-items:center; justify-content:center; gap:16px; margin:clamp(34px,5vw,54px) 0 0; }
-.pc-foot .pc-rule{ height:1px; width:min(140px,24vw); background:var(--line); }
-.pc-palm{ width:24px; height:auto; color:var(--olive); flex:0 0 auto; }
-.pc-dd{ font-family:var(--serif); font-weight:600; letter-spacing:.18em; text-transform:uppercase; font-size:clamp(.9rem,2vw,1.1rem); color:var(--ink); margin:16px 0 .3em; }
-.pc-sub{ font-family:var(--serif); font-style:italic; color:#7a6f5c; font-size:clamp(.9rem,2vw,1.02rem); margin:0; }
-@media (max-width:680px){
-  .pc-items{ flex-wrap:wrap; gap:18px 10px; }
-  .pc-item{ flex:0 0 calc(33.33% - 8px); max-width:none; }
-  .pc-bar{ display:none; }
-  .pc-hanger{ display:none; }
-}
 .newsletter h2{ margin:.3em 0 .4em; }
 .newsletter p{ color:#4a443c; margin:0 0 1.6em; }
 .nl-form{ display:flex; gap:10px; max-width:480px; margin:0 auto; flex-wrap:wrap; }
@@ -1121,58 +1121,6 @@ section{ scroll-margin-top:90px; }
   </div>
 </section>
 
-<!-- ============ POSTCARDS / DESTINATION DRESSING ============ -->
-<section class="postcard" aria-labelledby="postcard-title">
-  <div class="wrap">
-    <p class="pc-eyebrow">Postcards from</p>
-    <h2 class="pc-title" id="postcard-title">BELIZA</h2>
-
-    <div class="pc-rack">
-      <span class="pc-bar" aria-hidden="true"></span>
-      <div class="pc-items">
-        <figure class="pc-item">
-          <svg class="pc-hanger" viewBox="0 0 44 26" aria-hidden="true"><path d="M22 9 c0-3 4-3 4-6 M22 9 L7 22 a1.2 1.2 0 0 0 .8 2.1 h28.4 a1.2 1.2 0 0 0 .8-2.1 L22 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span class="pc-media media"><img src="./assets/images/lookbook/maillot-1.jpg" alt="Maillot de bain BELIZA" loading="lazy" onerror="this.style.display='none'"></span>
-          <figcaption class="pc-cap">Maillots de bain</figcaption>
-        </figure>
-        <figure class="pc-item">
-          <svg class="pc-hanger" viewBox="0 0 44 26" aria-hidden="true"><path d="M22 9 c0-3 4-3 4-6 M22 9 L7 22 a1.2 1.2 0 0 0 .8 2.1 h28.4 a1.2 1.2 0 0 0 .8-2.1 L22 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span class="pc-media media"><img src="./assets/images/lookbook/lingerie-1.jpg" alt="Lingerie BELIZA" loading="lazy" onerror="this.style.display='none'"></span>
-          <figcaption class="pc-cap">Lingerie</figcaption>
-        </figure>
-        <figure class="pc-item">
-          <svg class="pc-hanger" viewBox="0 0 44 26" aria-hidden="true"><path d="M22 9 c0-3 4-3 4-6 M22 9 L7 22 a1.2 1.2 0 0 0 .8 2.1 h28.4 a1.2 1.2 0 0 0 .8-2.1 L22 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span class="pc-media media"><img src="./assets/images/lookbook/sac-paille-1.jpg" alt="Sac en paille BELIZA" loading="lazy" onerror="this.style.display='none'"></span>
-          <figcaption class="pc-cap">Sacs de paille</figcaption>
-        </figure>
-        <figure class="pc-item">
-          <svg class="pc-hanger" viewBox="0 0 44 26" aria-hidden="true"><path d="M22 9 c0-3 4-3 4-6 M22 9 L7 22 a1.2 1.2 0 0 0 .8 2.1 h28.4 a1.2 1.2 0 0 0 .8-2.1 L22 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span class="pc-media media"><img src="./assets/images/lookbook/chapeau-1.jpg" alt="Chapeau de paille BELIZA" loading="lazy" onerror="this.style.display='none'"></span>
-          <figcaption class="pc-cap">Chapeaux de paille</figcaption>
-        </figure>
-        <figure class="pc-item">
-          <svg class="pc-hanger" viewBox="0 0 44 26" aria-hidden="true"><path d="M22 9 c0-3 4-3 4-6 M22 9 L7 22 a1.2 1.2 0 0 0 .8 2.1 h28.4 a1.2 1.2 0 0 0 .8-2.1 L22 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span class="pc-media media"><img src="./assets/images/lookbook/maillot-2.jpg" alt="Maillot de bain BELIZA" loading="lazy" onerror="this.style.display='none'"></span>
-          <figcaption class="pc-cap">Maillots de bain</figcaption>
-        </figure>
-        <figure class="pc-item">
-          <svg class="pc-hanger" viewBox="0 0 44 26" aria-hidden="true"><path d="M22 9 c0-3 4-3 4-6 M22 9 L7 22 a1.2 1.2 0 0 0 .8 2.1 h28.4 a1.2 1.2 0 0 0 .8-2.1 L22 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span class="pc-media media"><img src="./assets/images/lookbook/chapeau-2.jpg" alt="Chapeau de paille BELIZA" loading="lazy" onerror="this.style.display='none'"></span>
-          <figcaption class="pc-cap">Chapeaux de paille</figcaption>
-        </figure>
-      </div>
-    </div>
-
-    <div class="pc-foot" aria-hidden="true">
-      <span class="pc-rule"></span>
-      <svg class="pc-palm" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M14 23 C14 17 13.5 13 14.5 10.5"/><path d="M14.5 10.5 C11 9 7 9.5 4 12"/><path d="M14.5 10.5 C12.5 7 9.5 5 6 4.5"/><path d="M14.5 10.5 C16 7 19 5.5 23 5.5"/><path d="M14.5 10.5 C18 9.5 21.5 10 24 12.5"/></svg>
-      <span class="pc-rule"></span>
-    </div>
-    <p class="pc-dd">Destination Dressing</p>
-    <p class="pc-sub">Un guide pour les amoureuses du soleil</p>
-  </div>
-</section>
-
 <!-- ============ LA MAISON ============ -->
 <section id="maison" class="maison" aria-labelledby="maison-title">
   <svg class="maison-wm" aria-hidden="true"><use href="#olive-sprig"/></svg>
@@ -1233,11 +1181,19 @@ section{ scroll-margin-top:90px; }
   </div>
 
   <div id="catalogue" class="wrap" aria-labelledby="catalogue-title">
+    <div class="genre-tabs">
+      <div class="genre-seg" id="genreTabs" role="group" aria-label="Choisir le rayon">
+        <button class="genre-tab" data-genre="femme" aria-pressed="true" type="button">Femme</button>
+        <button class="genre-tab" data-genre="homme" aria-pressed="false" type="button">Homme</button>
+      </div>
+    </div>
+
     <div class="filters" id="filters" role="group" aria-label="Filtrer les produits par categorie">
       <button class="filter-btn" data-filter="tout" aria-pressed="true" type="button">Tout</button>
       <button class="filter-btn" data-filter="lingerie" aria-pressed="false" type="button">Lingerie</button>
       <button class="filter-btn" data-filter="maillots" aria-pressed="false" type="button">Maillots</button>
       <button class="filter-btn" data-filter="sandales" aria-pressed="false" type="button">Sandales</button>
+      <button class="filter-btn" data-filter="accessoires" aria-pressed="false" type="button">Accessoires</button>
       <button class="filters-toggle" id="filtersToggle" type="button" aria-expanded="false" aria-controls="filtersPanel">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><polygon points="3 4 21 4 14 12.5 14 19 10 21 10 12.5 3 4" stroke-linejoin="round"/></svg>
         Filtres
@@ -1598,21 +1554,26 @@ section{ scroll-margin-top:90px; }
 /* Pour modifier la boutique : changez nom, prix, tailles, image, description.
    Les prix sont des valeurs de demo arrondies, en euros. */
 const PRODUITS = [
-  { id:"l1", nom:"Ensemble dentelle noire", categorie:"lingerie", prix:65, tailles:["85B","90B","90C","95C"], couleur:"Noir",    evenement:"Soiree",    image:"lingerie-dentelle-noire.jpg", description:"Dentelle delicate et satin soyeux, coupe sculptee et finitions soignees, pour une silhouette naturelle et raffinee." },
-  { id:"l2", nom:"Triangle olive",            categorie:"lingerie", prix:39, tailles:["S","M","L"],               couleur:"Olive",   evenement:"Quotidien", image:"lingerie-triangle-olive-02.jpg",  description:"Soutien triangle souple, sans armatures." },
-  { id:"l3", nom:"Ensemble camel boucle",     categorie:"lingerie", prix:55, tailles:["85B","90B","90C","95C"], couleur:"Camel",   evenement:"Quotidien", image:"lingerie-ensemble-camel-03.jpg",  description:"Maille boucle chaude, coupe enveloppante." },
-  { id:"l4", nom:"Nuisette petrole",          categorie:"lingerie", prix:59, tailles:["S","M","L","XL"],          couleur:"Petrole", evenement:"Nuit",      image:"lingerie-nuisette-petrole-04.jpg",description:"Nuisette fluide, tombe leger pour l'ete." },
-  { id:"m1", nom:"Maillot une piece noir",    categorie:"maillots", prix:65, tailles:["36","38","40","42"],      couleur:"Noir",    evenement:"Plage",     image:"maillot-une-piece-noir-01.jpg",   description:"Une piece galbant, dos travaille." },
-  { id:"m2", nom:"Bandeau olive",             categorie:"maillots", prix:49, tailles:["36","38","40","42"],      couleur:"Olive",   evenement:"Plage",     image:"maillot-bandeau-olive-02.jpg",    description:"Haut bandeau maintien, esprit retro." },
-  { id:"m3", nom:"Triangle camel",            categorie:"maillots", prix:45, tailles:["36","38","40","42"],      couleur:"Camel",   evenement:"Plage",     image:"maillot-triangle-camel-03.jpg",   description:"Triangle ajustable, ton caramel ensoleille." },
-  { id:"m4", nom:"Deux pieces ivoire",        categorie:"maillots", prix:55, tailles:["36","38","40","42"],      couleur:"Ivoire",  evenement:"Plage",     image:"maillot-deuxpieces-ivoire-04.jpg",description:"Deux pieces lumineux, coupe classique." },
-  { id:"s1", nom:"Sandale cuir camel",        categorie:"sandales", prix:39, tailles:["36","37","38","39","40","41"], couleur:"Camel",   evenement:"Ete",       image:"sandale-cuir-camel-01.jpg",   description:"Sandale plate en cuir, lanieres fines." },
-  { id:"s2", nom:"Sandale tressee olive",     categorie:"sandales", prix:45, tailles:["36","37","38","39","40","41"], couleur:"Olive",   evenement:"Ete",       image:"sandale-tressee-olive-02.jpg",description:"Dessus tresse, semelle confort." },
-  { id:"s3", nom:"Basket daim vert",          categorie:"sandales", prix:89, tailles:["36","37","38","39","40","41"], couleur:"Vert",    evenement:"Quotidien", image:"sneakers-caval-vertes.jpg",   description:"Basket en daim vert, touches contrastees et semelle gomme, l'allure decontractee de l'ete." },
-  { id:"s4", nom:"Spartiate noire",           categorie:"sandales", prix:42, tailles:["36","37","38","39","40","41"], couleur:"Noir",    evenement:"Soiree",    image:"sandale-spartiate-noir-04.jpg",description:"Spartiate basse, lanieres montantes." }
+  { id:"l1", nom:"Ensemble dentelle noire", categorie:"lingerie", genre:"femme", prix:65, tailles:["85B","90B","90C","95C"], couleur:"Noir",    evenement:"Soiree",    image:"lingerie-dentelle-noire.jpg", description:"Dentelle delicate et satin soyeux, coupe sculptee et finitions soignees, pour une silhouette naturelle et raffinee." },
+  { id:"l2", nom:"Triangle olive",            categorie:"lingerie", genre:"femme", prix:39, tailles:["S","M","L"],               couleur:"Olive",   evenement:"Quotidien", image:"lingerie-triangle-olive-02.jpg",  description:"Soutien triangle souple, sans armatures." },
+  { id:"l3", nom:"Ensemble camel boucle",     categorie:"lingerie", genre:"femme", prix:55, tailles:["85B","90B","90C","95C"], couleur:"Camel",   evenement:"Quotidien", image:"lingerie-ensemble-camel-03.jpg",  description:"Maille boucle chaude, coupe enveloppante." },
+  { id:"l4", nom:"Nuisette petrole",          categorie:"lingerie", genre:"femme", prix:59, tailles:["S","M","L","XL"],          couleur:"Petrole", evenement:"Nuit",      image:"lingerie-nuisette-petrole-04.jpg",description:"Nuisette fluide, tombe leger pour l'ete." },
+  { id:"l5", nom:"Ensemble dentelle rose a pois", categorie:"lingerie", genre:"femme", prix:55, tailles:["85B","90B","90C","95C"], couleur:"Rose", evenement:"Soiree", image:"lingerie-pois-rose.jpg", description:"Soutien-gorge et culotte en dentelle et pois, rose poudre romantique." },
+  { id:"m1", nom:"Maillot une piece noir",    categorie:"maillots", genre:"femme", prix:65, tailles:["36","38","40","42"],      couleur:"Noir",    evenement:"Plage",     image:"maillot-une-piece-noir-01.jpg",   description:"Une piece galbant, dos travaille." },
+  { id:"m2", nom:"Bandeau olive",             categorie:"maillots", genre:"femme", prix:49, tailles:["36","38","40","42"],      couleur:"Olive",   evenement:"Plage",     image:"maillot-bandeau-olive-02.jpg",    description:"Haut bandeau maintien, esprit retro." },
+  { id:"m3", nom:"Triangle camel",            categorie:"maillots", genre:"femme", prix:45, tailles:["36","38","40","42"],      couleur:"Camel",   evenement:"Plage",     image:"maillot-triangle-camel-03.jpg",   description:"Triangle ajustable, ton caramel ensoleille." },
+  { id:"m4", nom:"Deux pieces ivoire",        categorie:"maillots", genre:"femme", prix:55, tailles:["36","38","40","42"],      couleur:"Ivoire",  evenement:"Plage",     image:"maillot-deuxpieces-ivoire-04.jpg",description:"Deux pieces lumineux, coupe classique." },
+  { id:"s1", nom:"Sandale cuir camel",        categorie:"sandales", genre:"femme", prix:39, tailles:["36","37","38","39","40","41"], couleur:"Camel",   evenement:"Ete",       image:"sandale-cuir-camel-01.jpg",   description:"Sandale plate en cuir, lanieres fines." },
+  { id:"s2", nom:"Sandale tressee olive",     categorie:"sandales", genre:"femme", prix:45, tailles:["36","37","38","39","40","41"], couleur:"Olive",   evenement:"Ete",       image:"sandale-tressee-olive-02.jpg",description:"Dessus tresse, semelle confort." },
+  { id:"s3", nom:"Basket daim vert",          categorie:"sandales", genre:"femme", prix:89, tailles:["36","37","38","39","40","41"], couleur:"Vert",    evenement:"Quotidien", image:"sneakers-caval-vertes.jpg",   description:"Basket en daim vert, touches contrastees et semelle gomme, l'allure decontractee de l'ete." },
+  { id:"s4", nom:"Spartiate noire",           categorie:"sandales", genre:"femme", prix:42, tailles:["36","37","38","39","40","41"], couleur:"Noir",    evenement:"Soiree",    image:"sandale-spartiate-noir-04.jpg",description:"Spartiate basse, lanieres montantes." },
+  { id:"a1", nom:"Sac cabas en suede camel",  categorie:"accessoires", genre:"femme", prix:79, tailles:["Unique"], couleur:"Camel",  evenement:"Quotidien", image:"sac-suede-camel.jpg",     description:"Grand cabas en suede souple, anse cuir surpiquee, allure naturelle pour l'ete." },
+  { id:"a2", nom:"Colliers dores a breloques", categorie:"accessoires", genre:"femme", prix:35, tailles:["Unique"], couleur:"Dore",  evenement:"Soiree",    image:"collier-dore-soleil.jpg", description:"Superposition de chaines dorees, medaillons soleil et lune, esprit boheme solaire." },
+  { id:"a3", nom:"Cabas en cuir graine marron", categorie:"accessoires", genre:"femme", prix:95, tailles:["Unique"], couleur:"Marron", evenement:"Quotidien", image:"sac-cuir-marron.jpg",   description:"Cabas en cuir graine, anses reglables, parfait pour la ville comme les vacances." },
+  { id:"h1", nom:"Ensemble nuit menthe",      categorie:"nuit",     genre:"homme", prix:49, tailles:["S","M","L","XL"],          couleur:"Vert",    evenement:"Nuit",      image:"ensemble-nuit-menthe.jpg", description:"Haut et short de nuit en maille douce, touches de dentelle, confort respirant." }
 ];
 
-const CAT_LABEL = { lingerie:"Lingerie", maillots:"Maillots de bain", sandales:"Sandales" };
+const CAT_LABEL = { lingerie:"Lingerie", maillots:"Maillots de bain", sandales:"Sandales", accessoires:"Accessoires", nuit:"Tenue de nuit" };
 const IMG_BASE = "./assets/images/products/";
 const CART_KEY = "beliza_cart";
 
@@ -1659,6 +1620,7 @@ function removeLine(key){ cart = cart.filter(l => l.key !== key); saveCart(cart)
 
 /* ---------- 4. RENDU CATALOGUE ---------- */
 const grid = $("#productGrid");
+let currentGenre = "femme";
 let currentFilter = "tout";
 
 /* etat des filtres avances : AND entre groupes, OR a l'interieur d'un groupe */
@@ -1672,7 +1634,7 @@ const PRIX_TRANCHES = [
 ];
 
 /* mapping couleur -> hex pour la pastille */
-const COULEUR_HEX = { Noir:"#1A1714", Olive:"#5C6B3C", Camel:"#A9743F", Petrole:"#1E3A3F", Ivoire:"#ECE7E2", Vert:"#8AA257" };
+const COULEUR_HEX = { Noir:"#1A1714", Olive:"#5C6B3C", Camel:"#A9743F", Petrole:"#1E3A3F", Ivoire:"#ECE7E2", Vert:"#8AA257", Dore:"#C8A85A", Rose:"#D98AA0", Marron:"#5A3E2B" };
 
 /* valeurs distinctes, ordre d'apparition dans PRODUITS */
 function distinct(getter){
@@ -1696,7 +1658,8 @@ function activeFilterCount(){
 }
 
 function renderGrid(){
-  const base = currentFilter === "tout" ? PRODUITS : PRODUITS.filter(p => p.categorie === currentFilter);
+  const inGenre = PRODUITS.filter(p => p.genre === currentGenre);
+  const base = currentFilter === "tout" ? inGenre : inGenre.filter(p => p.categorie === currentFilter);
   const list = base.filter(matchAdvanced);
   if(!list.length){
     grid.innerHTML =
@@ -1734,6 +1697,19 @@ function setFilter(f){
 $("#filters").addEventListener("click", e => {
   const b = e.target.closest(".filter-btn"); if(!b) return;
   setFilter(b.dataset.filter);
+});
+
+function setGenre(g){
+  if(g === currentGenre) return;
+  currentGenre = g;
+  $$("#genreTabs .genre-tab").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.genre === g)));
+  /* changement de rayon : on repart sur "Tout" pour ne pas tomber sur une categorie vide */
+  setFilter("tout");
+}
+
+$("#genreTabs").addEventListener("click", e => {
+  const b = e.target.closest(".genre-tab"); if(!b) return;
+  setGenre(b.dataset.genre);
 });
 
 /* ---------- 4b. FILTRES AVANCES (panneau) ---------- */
