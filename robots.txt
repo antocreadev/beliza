@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://antocreadev.github.io/beliza/sitemap.xml
