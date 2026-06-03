@@ -770,6 +770,8 @@ section{ scroll-margin-top:90px; }
 .info-rows{ display:grid; grid-template-columns:1fr 1fr; gap:16px 26px; }
 .info-rows .lbl{ font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--camel); display:block; margin-bottom:3px; }
 .info-rows .val{ font-size:1rem; color:var(--ink); }
+.info-since{ font-size:.82rem; color:#7a6f5c; margin:2px 0 2px; }
+#infoMsg{ color:var(--olive); }
 
 /* favoris : reutilise le langage des cartes "Completez le look" */
 .fav-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(14px,2.2vw,26px); }
@@ -2435,10 +2437,23 @@ function compteDashHTML(account){
     '<div class="dash-card">'+
       '<svg class="acc-wm" aria-hidden="true"><use href="#olive-sprig"/></svg>'+
       '<div class="dash-card-head"><h2>Mes informations</h2></div>'+
-      '<div class="info-rows">'+
-        '<div><span class="lbl">Nom complet</span><span class="val">'+fullname+'</span></div>'+
-        '<div><span class="lbl">Email</span><span class="val">'+esc(account.email || "Non renseigne")+'</span></div>'+
-      '</div>'+
+      '<form class="form-grid" id="infoForm" novalidate>'+
+        '<div class="account-2col">'+
+          '<div class="form-row"><label for="infFirst">Prenom</label><input type="text" id="infFirst" name="firstname" value="'+esc(account.firstname||"")+'" autocomplete="given-name"></div>'+
+          '<div class="form-row"><label for="infLast">Nom</label><input type="text" id="infLast" name="lastname" value="'+esc(account.lastname||"")+'" autocomplete="family-name"></div>'+
+        '</div>'+
+        '<div class="form-row"><label for="infEmail">Email</label><input type="email" id="infEmail" name="email" value="'+esc(account.email||"")+'" autocomplete="email"></div>'+
+        '<div class="form-row"><label for="infPhone">Telephone</label><input type="tel" id="infPhone" name="phone" value="'+esc(account.phone||"")+'" autocomplete="tel" placeholder="06 00 00 00 00"></div>'+
+        '<div class="form-row"><label for="infAddr">Adresse</label><input type="text" id="infAddr" name="address" value="'+esc(account.address||"")+'" autocomplete="street-address"></div>'+
+        '<div class="account-2col">'+
+          '<div class="form-row"><label for="infZip">Code postal</label><input type="text" id="infZip" name="zip" value="'+esc(account.zip||"")+'" autocomplete="postal-code" inputmode="numeric"></div>'+
+          '<div class="form-row"><label for="infCity">Ville</label><input type="text" id="infCity" name="city" value="'+esc(account.city||"")+'" autocomplete="address-level2"></div>'+
+        '</div>'+
+        '<div class="form-row"><label for="infBirth">Date de naissance</label><input type="date" id="infBirth" name="birth" value="'+esc(account.birth||"")+'"></div>'+
+        '<p class="info-since">Membre depuis '+ (account.createdAt ? new Date(account.createdAt).toLocaleDateString("fr-FR") : "aujourd hui") +'</p>'+
+        '<button class="btn btn-amber" type="submit">Mettre a jour mes informations</button>'+
+        '<span class="info-since" id="infoMsg" aria-live="polite"></span>'+
+      '</form>'+
     '</div>'+
     /* Mes favoris */
     '<div class="dash-card">'+
@@ -2518,6 +2533,21 @@ compteRoot && compteRoot.addEventListener("submit", e => {
     } else {
       if(err) err.textContent = "Identifiants incorrects ou compte introuvable.";
     }
+    return;
+  }
+  /* --- mise a jour des informations du compte (front-only, localStorage) --- */
+  if(form.id === "infoForm"){
+    e.preventDefault();
+    const data = new FormData(form);
+    const cur = loadAccount() || {};
+    saveAccount(Object.assign({}, cur, {
+      firstname: data.get("firstname"), lastname: data.get("lastname"), email: data.get("email"),
+      phone: data.get("phone"), address: data.get("address"), zip: data.get("zip"),
+      city: data.get("city"), birth: data.get("birth"),
+      createdAt: cur.createdAt || new Date().toISOString()
+    }));
+    showToast("Informations enregistrees", "Votre profil est a jour");
+    renderCompte();
     return;
   }
 });
