@@ -87,6 +87,10 @@
   --radius: 4px;
   --shadow: 0 14px 40px rgba(26,23,20,.10);
   --shadow-soft: 0 6px 22px rgba(26,23,20,.08);
+
+  --gold-ink:  #7E6325; /* or fonce lisible en petit texte sur fond clair (AA) */
+  --ease:      cubic-bezier(.22,.61,.36,1);  /* ease-out doux, premium */
+  --ease-soft: cubic-bezier(.4,0,.2,1);
 }
 
 *{ box-sizing:border-box; }
@@ -1017,6 +1021,70 @@ section{ scroll-margin-top:90px; }
   .wrap{ padding:0 16px; }
   .product-grid{ grid-template-columns:1fr; }
 }
+
+/* =========================================================
+   MOTION & POLISH , couche d'animation premium + finitions.
+   Toutes les entrees sont gardees par prefers-reduced-motion.
+   ========================================================= */
+
+/* Typographie : coupures de lignes plus elegantes */
+h1,h2,h3{ text-wrap:balance; }
+.section-head p,.maison-text p,.hero-desc,.newsletter p{ text-wrap:pretty; }
+
+/* Contraste (a11y) : l'or clair etait trop pale en petit texte */
+.search-res .sr-price{ color:var(--gold-ink); }
+
+/* Reveal de base : easing premium + amplitude un peu plus marquee */
+.js-ready [data-reveal]{ transform:translateY(24px); }
+.js-ready [data-reveal].in{ transition:opacity .7s var(--ease), transform .7s var(--ease); }
+
+@keyframes riseIn{ from{ opacity:0; transform:translateY(22px); } to{ opacity:1; transform:none; } }
+@keyframes heroSettle{ from{ transform:scale(1.12); } to{ transform:scale(1); } }
+
+/* Header : se compacte au defilement */
+.site-header .header-inner{ transition:min-height .32s var(--ease); }
+.header-wordmark .name{ transition:font-size .32s var(--ease); }
+.site-header.scrolled{ background:rgba(30,58,63,.97); }
+.site-header.scrolled .header-inner{ min-height:58px; }
+.site-header.scrolled .header-wordmark .name{ font-size:clamp(1.25rem,3.2vw,1.6rem); }
+.site-header.header-accueil.scrolled{ background:rgba(135,129,49,.99); }
+
+@media (prefers-reduced-motion: no-preference){
+  /* Reveal en cascade des enfants directs (collections, colonnes du footer) */
+  .js-ready [data-stagger] > *{ opacity:0; }
+  .js-ready [data-stagger].in > *{ animation:riseIn .65s var(--ease) both; }
+  .js-ready [data-stagger].in > *:nth-child(1){ animation-delay:.04s; }
+  .js-ready [data-stagger].in > *:nth-child(2){ animation-delay:.13s; }
+  .js-ready [data-stagger].in > *:nth-child(3){ animation-delay:.22s; }
+  .js-ready [data-stagger].in > *:nth-child(4){ animation-delay:.31s; }
+  .js-ready [data-stagger].in > *:nth-child(5){ animation-delay:.40s; }
+  .js-ready [data-stagger].in > *:nth-child(6){ animation-delay:.49s; }
+
+  /* Entree du hero au chargement */
+  .js-ready .hero-logo{ animation:riseIn 1s var(--ease) .15s both; }
+  .js-ready .hero-desc{ animation:riseIn 1s var(--ease) .4s both; }
+  .js-ready .hero-center .btn-hero{ animation:riseIn 1s var(--ease) .6s both; }
+  /* Les photos du montage se posent en douceur */
+  .js-ready .hm-cell img{ animation:heroSettle 1.9s var(--ease) both; }
+
+  /* Cartes produit : apparition (re)jouee a chaque filtre */
+  .js-ready .product-card{ animation:riseIn .55s var(--ease) both; }
+  .js-ready .product-grid .product-card:nth-child(2){ animation-delay:.05s; }
+  .js-ready .product-grid .product-card:nth-child(3){ animation-delay:.10s; }
+  .js-ready .product-grid .product-card:nth-child(4){ animation-delay:.15s; }
+  .js-ready .product-grid .product-card:nth-child(n+5){ animation-delay:.2s; }
+
+  /* Zoom doux de l'image au survol (sensation boutique premium) */
+  .collection-card .media img,
+  .product-card .media img,
+  .maison-media .media img{ transition:transform .7s var(--ease); }
+  .collection-card:hover .media img,
+  .product-card:hover .media img,
+  .maison-media:hover .media img{ transform:scale(1.06); }
+
+  /* Boutons : leger soulevement au survol */
+  .btn-gold:hover,.btn-ghost:hover,.btn-light:hover{ transform:translateY(-2px); box-shadow:var(--shadow-soft); }
+}
 </style>
 </head>
 <body>
@@ -1132,7 +1200,7 @@ section{ scroll-margin-top:90px; }
       <p>Trois univers pour la saison. Choisissez une collection, la Boutique s'ouvre sur le bon filtre.</p>
     </div>
 
-    <div class="collections" data-reveal>
+    <div class="collections" data-reveal data-stagger>
       <button class="collection-card" type="button" data-collection="lingerie" aria-label="Voir la collection Lingerie">
         <div class="media">
           <div class="ph"><svg aria-hidden="true"><use href="#olive-sprig"/></svg><span>Lingerie</span></div>
@@ -1518,7 +1586,7 @@ section{ scroll-margin-top:90px; }
       <span class="sig">by Isa L</span>
     </div>
 
-    <div class="footer-cols">
+    <div class="footer-cols" data-reveal data-stagger>
       <div>
         <h4>La boutique</h4>
         <ul>
@@ -2720,6 +2788,18 @@ if("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-moti
 } else {
   $$("[data-reveal]").forEach(el => el.classList.add("in"));
 }
+
+/* ---------- 12b. HEADER : compaction au defilement ---------- */
+(function(){
+  const header = document.querySelector(".site-header");
+  if(!header) return;
+  const onScroll = () => {
+    const y = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+    header.classList.toggle("scrolled", y > 24);
+  };
+  window.addEventListener("scroll", onScroll, { passive:true });
+  onScroll();
+})();
 
 /* ---------- 13. INIT ---------- */
 $("#year").textContent = new Date().getFullYear();
